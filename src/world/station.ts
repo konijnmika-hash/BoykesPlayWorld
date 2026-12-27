@@ -43,7 +43,7 @@ const SHEET = {
   } },
   tickets: { x: 0, y: 640, w: 640, h: 160, draw: (g, w, h) => { enamel('#2a87d3')(g, w, h); g.font = display(112); g.fillText('Kaartjes', 0, 4); } },
   next: { x: 0, y: 800, w: 640, h: 224, draw: (g, w, h) => {
-    enamel(INK)(g, w, h); g.textAlign = 'left'; g.fillStyle = '#f7efe0'; g.font = display(92); g.fillText('9:00', -w / 2 + 44, -32); g.fillStyle = '#fffaf0'; g.fillText('spoor 1', -w / 2 + 268, -32); g.font = display(76); g.fillText('naar het feest', -w / 2 + 44, 54);
+    enamel(INK)(g, w, h); g.textAlign = 'left'; g.fillStyle = '#f7efe0'; g.font = display(92); g.fillText('9:00', -w / 2 + 44, -32); g.fillStyle = '#fffaf0'; g.fillText('start', -w / 2 + 268, -32); g.font = display(76); g.fillText('naar het feest', -w / 2 + 44, 54);
   } },
 } satisfies Record<string, Label>;
 
@@ -71,7 +71,7 @@ function deck(j: Joiner) {
   j.block(9.24, 0.36, 0.26, BEAM, { y: -0.36, z: 3.12 }); for (const s of [-4.5, 4.5]) j.block(0.24, 0.36, 6.3, BEAM, { x: s, y: -0.36 });
   for (const z of [-3.2, -8.8]) j.block(16.3, 0.36, 0.26, BEAM, { x: -0.5, y: -0.36, z }); for (const x of [-8.5, 7.5]) j.block(0.26, 0.36, 5.6, BEAM, { x, y: -0.36, z: -6 });
   for (const x of [-8.1, -4.9, -1.7, 1.5, 4.7, 7.1]) for (const z of [-8.5, -3.6]) if (z < -5 || Math.abs(x) > 4.6) j.turned([[0.32, -6], [0.32, -1.7], [0.29, -1.5], [0.27, -0.4]], [0x6c433f, PILE], { x, z });
-  // Stoeprand met gele veiligheidslijn langs het spoor
+  // Stoeprand langs de waterkant van het perron
   j.block(16.2, 0.14, 0.44, WHITE, { x: -0.5, y: 0.05, z: -8.82 }); j.block(16, 0.03, 0.26, YELLOW, { x: -0.5, y: 0.012, z: -8.2 }, 0.01);
 }
 
@@ -79,7 +79,7 @@ const rope = (j: Joiner, a: Vector3, b: Vector3, sag: number) => { const at = (t
 /** Slinger met dikke vlaggetjes. */
 function bunting(j: Joiner, a: Vector3, b: Vector3, sag: number, n: number, first = 0) {
   const at = rope(j, a, b, sag), yaw = -Math.atan2(b.z - a.z, b.x - a.x);
-  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, p = at(t), q = at(t + 0.01), tilt = Math.atan2(q.y - p.y, Math.hypot(q.x - p.x, q.z - p.z)); j.slab([[0.23, 0], [-0.23, 0], [0, -0.52]], 0.05, [RED, WHITE, BLUE, WHITE, TEAL][(i + first) % 5], { x: p.x, y: p.y, z: p.z, ry: yaw, rz: tilt, rx: 0.08 }, 0.012, 0.1 * 4 * t * (1 - t) + 0.03); }
+  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, p = at(t), q = at(t + 0.01), tilt = Math.atan2(q.y - p.y, Math.hypot(q.x - p.x, q.z - p.z)); j.slab([[0.23, 0], [-0.23, 0], [0, -0.52]], 0.05, [RED, 0xe8b84a, 0x4e9b5b, 0xe08a45, BLUE][(i + first) % 5], { x: p.x, y: p.y, z: p.z, ry: yaw, rz: tilt, rx: 0.08 }, 0.012, 0.1 * 4 * t * (1 - t) + 0.03); }
 }
 
 const post = (j: Joiner, h: number, f: Fit, r = 0.12) => j.turned([[r * 2.1, 0], [r * 2.1, 0.12], [r * 1.5, 0.2], [r * 1.25, 0.5], [r * 1.02, 0.56], [r * 0.9, h - 0.14], [r * 1.2, h - 0.1], [r * 1.2, h], [0, h + 0.02]], IRON, f);

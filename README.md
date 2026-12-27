@@ -59,12 +59,12 @@ Op het bord speel je met muis, vinger of toetsenbord; de spatiebalk draait aan h
 
 ## Stijl
 
-Alles hoort bij hetzelfde eiland: het station, de trein, de zeppelin, de bewoners, de borden op het scherm en de vijf minigames.
+Alles hoort bij hetzelfde eiland: het station, de zeppelin, de bewoners, de borden op het scherm en de vijf minigames.
 
-- **Wit** is de basis: borden, kaartjes, hekken, luifels en huisjes.
+- **Wit** is de basis van de schermen: borden, kaartjes en knoppen.
 - **Blauw** is de hoofdkleur: koppen, vakjes, water en alles wat aanstaat.
-- **Rood** is het enige accent: daken, strepen en per scherm één hoofdknop.
-- Groen, zand, licht hout en rots zijn er alleen als natuur. Goud is er alleen voor iets kleins, zoals een lampje of een beker.
+- **Rood** is het accent op de schermen: daken, strepen en per scherm één hoofdknop.
+- Op de kaart houdt elke streek haar eigen kleur: warm zand op het strand, diep groen in de jungle, klei in de kloof, koel blauw in de grot, licht zand op de eilanden en bloesem op de top. Paden zijn warm zand of aarde, geen spierwit. Bloemen, koraal en bloesem hebben zachte eigen kleuren.
 - Elke speler heeft een eigen kleur. Die zie je op het personage zelf en verder alleen als dun randje.
 - Een bord is wit omrand, heeft een dunne lijn binnenin en een donkerder zijkant onderaan. Koppen zijn in Cherry Bomb One, tekst in Grandstander.
 

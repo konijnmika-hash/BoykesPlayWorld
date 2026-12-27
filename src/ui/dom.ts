@@ -45,9 +45,8 @@ interface Post { w: number; h: number; lip: number; tone: string; icon: string }
 const small = { h: 86, lip: 10 };
 /** De borden aan de wegwijzer: elk zo lang als zijn woord nodig heeft, met een vlak pictogram op een wit schildje. */
 const PEBBLES = {
-  // De zeetrein van voren
-  play: { w: 440, h: 138, lip: 14, tone: 'rood', icon: `<g fill="#22334e"><path d="M38 78 L30 91 M62 78 L70 91" stroke="#22334e" stroke-width="6" stroke-linecap="round"/><path d="M27 88 H73" stroke="#22334e" stroke-width="5" stroke-linecap="round"/><rect x="41" y="10" width="18" height="16" rx="3"/><rect x="36" y="8" width="28" height="9" rx="4.5"/><rect x="19" y="68" width="62" height="12" rx="6"/></g>
-    <rect x="24" y="21" width="52" height="52" rx="15" fill="#e55140"/><path d="M24 58 H76 V60 A13 13 0 0 1 63 73 H37 A13 13 0 0 1 24 60Z" fill="#ac3a2d"/><rect x="32" y="29" width="36" height="21" rx="8" fill="#22334e"/><path d="M37 45 L46 33 H53 L44 45Z" fill="#fff" fill-opacity=".9"/><circle cx="35" cy="61" r="6.5" fill="#f7efe0"/><circle cx="65" cy="61" r="6.5" fill="#f7efe0"/><rect x="45" y="56" width="10" height="10" rx="5" fill="#fff"/>` },
+  // Startvlag
+  play: { w: 440, h: 138, lip: 14, tone: 'rood', icon: `<path d="M34 18 V82" stroke="#22334e" stroke-width="7" stroke-linecap="round"/><path d="M38 22 H74 L64 38 L74 54 H38 Z" fill="#e55140" stroke="#22334e" stroke-width="4" stroke-linejoin="round"/><path d="M38 22 H56 V38 H38 Z M56 38 H74 L64 38 L56 54 H38 V38 Z" fill="#fff"/><circle cx="34" cy="84" r="5" fill="#22334e"/>` },
   // Beker met een ster
   games: { ...small, w: 412, tone: 'wit', icon: `<g fill="none" stroke="#b1832c" stroke-width="7" stroke-linejoin="round"><path d="M31 27 H16 C15 44 23 54 37 55"/><path d="M69 27 H84 C85 44 77 54 63 55"/></g><path d="M29 17 H71 V38 C71 54 62 63 50 63 C38 63 29 54 29 38Z" fill="#f7efe0"/><path d="M60 17 H71 V38 C71 54 62 63 50 63 C58 58 60 49 60 38Z" fill="#f7efe0"/><path d="M45 61 H55 L58 75 H42Z" fill="#b1832c"/><rect x="31" y="74" width="38" height="12" rx="4" fill="#22334e"/><rect x="26" y="12" width="48" height="9" rx="4.5" fill="#f7efe0"/>
     <path d="M50 25 L53.800 33.200 L62.800 34.200 L56.100 40.200 L58 49 L50 44.500 L42 49 L43.900 40.200 L37.200 34.200 L46.200 33.200Z" fill="#fff" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/>` },
@@ -106,7 +105,7 @@ const ICONS = {
   share: '<path d="M12 14 V3.5 M7.5 7.5 L12 3 L16.5 7.5 M5 12 V18 Q5 20.5 7.5 20.5 H16.5 Q19 20.5 19 18 V12"/>',
   human: '<path d="M8 7.5 H16 C20 7.5 21.5 12 21.5 15.5 C21.5 19.5 18 19.5 16.5 16.5 L15.5 15 H8.5 L7.5 16.5 C6 19.5 2.5 19.5 2.5 15.5 C2.5 12 4 7.5 8 7.5Z M8 10 V13 M6.5 11.5 H9.5 M16 11.5 H16.100"/>',
   bot: '<rect x="4" y="8" width="16" height="12" rx="4.5"/><path d="M12 8 V4 M9 13 V14.5 M15 13 V14.5"/>',
-  whistle: '<path d="M3 9 H13 V6.5 H17 V9 C20 10 21 12.5 21 14.5 A6 6 0 0 1 9 14.5 V13.5 L3 12.5Z" fill="currentColor"/><circle cx="15" cy="14.5" r="1.200" fill="var(--tone, #fff)" stroke="none"/>',
+  flag: '<path d="M6 4 V20" /><path d="M7.5 5 H18 L15 9.5 L18 14 H7.5 Z" fill="currentColor"/>',
   check: '<path d="M5 12.5 L10 17.5 L19.5 6.5"/>',
   crown: '<path d="M4 18 L3 7.5 L8.5 11.5 L12 5 L15.5 11.5 L21 7.5 L20 18Z" fill="currentColor"/>',
   plus: '<path d="M12 5 V19 M5 12 H19"/>',

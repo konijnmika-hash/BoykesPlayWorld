@@ -170,7 +170,7 @@ export function roomScreen(go: Go, stage: Stage, room: Room) {
     ...slots.map((s) => s.el), h('div', { class: 'voet' }, backButton('Verlaten', () => go('menu')), map, choice.el, status, start));
 }
 /** Grote rode vertrekknop: de enige die een race kan starten. */
-const withStart = (label: string, start: () => void) => withIcon(h('button', { type: 'button', class: 'btn primary large vertrek', 'data-start': true, 'data-focus': true, onclick: start }, label), 'whistle');
+const withStart = (label: string, start: () => void) => withIcon(h('button', { type: 'button', class: 'btn primary large vertrek', 'data-start': true, 'data-focus': true, onclick: start }, label), 'flag');
 
 /** Bedieningspaneel van het station. */
 export function settingsScreen(go: Go) {

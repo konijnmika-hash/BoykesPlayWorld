@@ -54,7 +54,7 @@ export interface Resident {
   remove(): void;
 }
 
-/** Alles wat na de camera moet: pas als het beeld wordt getekend, staat vast wie er te zien is en waar de trein rijdt. */
+/** Alles wat na de camera moet: pas als het beeld wordt getekend, staat vast wie er te zien is. */
 class Late extends Group { constructor(private readonly run: () => void) { super(); this.matrixAutoUpdate = false; } updateMatrixWorld(force?: boolean) { this.run(); super.updateMatrixWorld(force); } }
 
 /** Een soort op het toneel: fijn geboetseerd voor dichtbij, grof voor in de verte. */
