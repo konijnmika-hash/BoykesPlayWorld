@@ -17,23 +17,18 @@
       #loader .zee::before { content: ''; position: absolute; inset: 0; background: #2a87d3; }
       #loader .wolk { position: absolute; width: calc(var(--m) * 11); fill: #e6f1f9; } #loader .wolk:nth-of-type(1) { left: 6%; top: 13%; } #loader .wolk:nth-of-type(2) { right: 5%; top: 40%; }
       #loader .spoor { position: absolute; left: 50%; top: calc(var(--m) * -.2); width: min(calc(var(--m) * 46), 90vw); translate: -50%; height: calc(var(--m) * .8); border-radius: 99px; background: #fff; box-shadow: 0 calc(var(--m) * .55) 0 #24334c; }
-      #loader .rit { position: absolute; left: 0; right: calc(var(--m) * 14); bottom: calc(var(--m) * .62); transition: transform 1.1s cubic-bezier(.3, .2, .3, 1); }
-      #loader .trein { display: block; width: calc(var(--m) * 14); overflow: visible; animation: ld-hup .42s infinite cubic-bezier(.3, 0, .4, 1); transform-origin: 50% 100%; }
-      #loader .wiel { transform-box: fill-box; transform-origin: center; animation: ld-rol .84s infinite linear; }
-      #loader .rit i { position: absolute; left: calc(var(--m) * 11.6); bottom: calc(var(--m) * 5); width: calc(var(--m) * 1.7); aspect-ratio: 1; border-radius: 50%; background: #dfecf6; opacity: 0; animation: ld-pof 1.26s infinite cubic-bezier(.2, .6, .4, 1); }
-      #loader .rit i:nth-of-type(2) { animation-delay: -.42s; } #loader .rit i:nth-of-type(3) { animation-delay: -.84s; }
+      #loader .rit { position: absolute; left: 0; right: calc(var(--m) * 12); bottom: calc(var(--m) * .4); transition: transform 1.1s cubic-bezier(.3, .2, .3, 1); }
+      #loader .boot { display: block; width: calc(var(--m) * 12); overflow: visible; animation: ld-hup .7s infinite cubic-bezier(.3, 0, .4, 1); transform-origin: 50% 100%; }
       #loader p { position: absolute; left: 50%; top: 84%; width: min(24em, 88vw); margin: 0; translate: -50% -50%; text-wrap: balance; }
-      #loader.failed p { top: 86%; font: 600 17px/1.4 'Grandstander Variable', sans-serif; } #loader.failed .rit * { animation: none; } #loader.failed .rit i { display: none; }
+      #loader.failed p { top: 86%; font: 600 17px/1.4 'Grandstander Variable', sans-serif; } #loader.failed .rit * { animation: none; }
       /* Eerst springt alles weg, dan gaat het gat open met een blauwe rand */
       #loader.open { pointer-events: none; background: radial-gradient(circle at 50% 50%, #0000 calc(var(--gat) - .5px), #2a87d3 var(--gat) calc(var(--gat) + 1.6vmin), #fff calc(var(--gat) + 1.6vmin + .5px)); animation: ld-open .62s .17s both cubic-bezier(.6, 0, .75, .6); }
       #loader.open .woord { animation: ld-weg .17s both ease-in; } #loader.open .zee, #loader.open p { transition: transform .17s ease-in; transform: translateY(70vh); }
       @media (max-aspect-ratio: 1.15) { #loader { --m: 1.95vw; } #loader .woord { width: 88vw; } #loader .wolk { width: 26vw; } #loader .wolk:nth-of-type(2) { top: 56%; } }
-      @keyframes ld-hup { 0%, 100% { transform: none; } 45% { transform: translateY(-3%) scaleY(1.025); } }
-      @keyframes ld-rol { to { transform: rotate(1turn); } }
-      @keyframes ld-pof { 0% { transform: scale(.3); opacity: 1; } 40% { transform: translate(-60%, -110%) scale(1.15); opacity: 1; } 85%, 100% { transform: translate(-190%, -170%) scale(0); opacity: 1; } }
+      @keyframes ld-hup { 0%, 100% { transform: none; } 45% { transform: translateY(-6%) rotate(-2deg); } }
       @keyframes ld-weg { 30% { scale: 1.06; } to { scale: 0; } }
       @keyframes ld-open { from { --gat: 0px; } to { --gat: 76vmax; } }
-      @media (prefers-reduced-motion: reduce) { #loader .trein, #loader .wiel, #loader .rit i { animation: none; } #loader .rit { transition: none; } #loader.open { background: #fff; animation: ld-dim .3s both; } #loader.open > * { animation: none; transition: none; transform: none; } @keyframes ld-dim { to { opacity: 0; } } }
+      @media (prefers-reduced-motion: reduce) { #loader .boot { animation: none; } #loader .rit { transition: none; } #loader.open { background: #fff; animation: ld-dim .3s both; } #loader.open > * { animation: none; transition: none; transform: none; } @keyframes ld-dim { to { opacity: 0; } } }
     </style>
   </head>
   <body>
@@ -51,19 +46,16 @@
         <svg viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20V8Q50 -4 100 8T200 8T300 8T400 8T500 8T600 8T700 8T800 8T900 8T1000 8T1100 8T1200 8V20Z" fill="#2a87d3" /></svg>
         <div class="spoor">
           <div class="rit">
-            <i></i><i></i><i></i>
-            <svg class="trein" viewBox="0 0 200 73" aria-hidden="true">
-              <path d="M10 22H46A8 8 0 0 1 54 30V52H60V30A8 8 0 0 1 68 22H100A8 8 0 0 1 108 30V52H114V14A6 6 0 0 1 118 4H150A6 6 0 0 1 153 14V24H164V8A4 4 0 0 1 168 5H178A4 4 0 0 1 182 8V24A16 16 0 0 1 196 40V58H4V30A8 8 0 0 1 10 22Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" />
-              <circle cx="18" cy="23" r="9" fill="#8a4a20" /><circle cx="39" cy="23" r="9" fill="#8a4a20" /><circle cx="28" cy="17" r="10" fill="#b5652b" /><g fill="#4b2114"><circle cx="25" cy="15" r="1.7" /><circle cx="32" cy="15" r="1.7" /><circle cx="28.5" cy="20" r="2" /></g>
-              <path d="M4 27H53V44A8 8 0 0 1 45 52H12A8 8 0 0 1 4 44Z" fill="#2a87d3" /><rect x="62" y="24" width="44" height="26" rx="6" fill="#fff" stroke="#2a87d3" stroke-width="4" /><g fill="#24334c"><rect x="66" y="28" width="10" height="11" rx="3" /><rect x="79" y="28" width="10" height="11" rx="3" /><rect x="92" y="28" width="10" height="11" rx="3" /></g>
-              <rect x="136" y="24" width="56" height="28" rx="13" fill="#e65545" /><path d="M118 10H149V52H118Z" fill="#e65545" /><rect x="112" y="4" width="43" height="9" rx="4.5" fill="#24334c" /><rect x="124" y="19" width="18" height="14" rx="4" fill="#fff" /><rect x="166" y="11" width="12" height="16" fill="#24334c" /><rect x="162" y="5" width="20" height="8" rx="4" fill="#ca4a3c" /><circle cx="189" cy="36" r="5" fill="#ffffff" /><path d="M156 26V50" stroke="#ca4a3c" stroke-width="5" />
-              <path d="M6 53H50M62 53H106M116 53H192" stroke="#24334c" stroke-width="8" stroke-linecap="round" /><path d="M50 50H62M106 50H116" stroke="#24334c" stroke-width="5" />
-              <g class="wiel"><circle cx="16" cy="62" r="8" fill="#24334c"/><path d="M11.6 62h8.8M16 57.6v8.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="wiel"><circle cx="40" cy="62" r="8" fill="#24334c"/><path d="M35.6 62h8.8M40 57.6v8.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="wiel"><circle cx="72" cy="62" r="8" fill="#24334c"/><path d="M67.6 62h8.8M72 57.6v8.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="wiel"><circle cx="96" cy="62" r="8" fill="#24334c"/><path d="M91.6 62h8.8M96 57.6v8.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="wiel"><circle cx="130" cy="60" r="10" fill="#24334c"/><path d="M124.5 60h11M130 54.5v11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="wiel"><circle cx="156" cy="60" r="10" fill="#24334c"/><path d="M150.5 60h11M156 54.5v11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="wiel"><circle cx="181" cy="62" r="8" fill="#24334c"/><path d="M176.6 62h8.8M181 57.6v8.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+            <svg class="boot" viewBox="0 0 160 70" aria-hidden="true">
+              <path d="M18 42 H142 L128 58 H32 Z" fill="#e65545" stroke="#fff" stroke-width="6" stroke-linejoin="round" />
+              <path d="M78 14 V42" stroke="#24334c" stroke-width="5" stroke-linecap="round" />
+              <path d="M82 16 L118 40 H82 Z" fill="#fff" stroke="#2a87d3" stroke-width="4" stroke-linejoin="round" />
+              <path d="M74 18 L48 40 H74 Z" fill="#f7efe0" stroke="#2a87d3" stroke-width="4" stroke-linejoin="round" />
             </svg>
           </div>
         </div>
       </div>
-      <p role="status">Kaartjes, alstublieft…</p>
+      <p role="status">Het eiland wordt klaargezet…</p>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

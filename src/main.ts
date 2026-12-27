@@ -32,10 +32,10 @@ const ui = document.querySelector<HTMLElement>('#ui')!;
 const loader = document.querySelector<HTMLElement>('#loader')!;
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Het treintje op het laadscherm staat zo ver als het laden echt is. Even ademen voor zwaar werk, zodat het onderweg is terwijl de browser rekent. */
-const train = loader.querySelector<HTMLElement>('.rit')!, status = loader.querySelector('p')!;
+/** Het bootje op het laadscherm staat zo ver als het laden echt is. Even ademen voor zwaar werk, zodat het onderweg is terwijl de browser rekent. */
+const boat = loader.querySelector<HTMLElement>('.rit')!, status = loader.querySelector('p')!;
 let reached = 0;
-const arrive = (part: number) => { reached = Math.max(reached, part); train.style.transform = `translateX(${(reached * 100).toFixed(1)}%)`; };
+const arrive = (part: number) => { reached = Math.max(reached, part); boat.style.transform = `translateX(${(reached * 100).toFixed(1)}%)`; };
 const ride = (part: number, text: string) => { status.textContent = text; arrive(part); return pause(60); };
 
 async function boot() {
@@ -46,17 +46,17 @@ async function boot() {
   characters.catch(() => {});
   // Heel even op het lettertype wachten, zodat het menu niet van letter verspringt.
   await Promise.race([document.fonts.load('40px "Cherry Bomb One"'), pause(800)]);
-  await ride(0.12, 'Rails leggen over zee…');
+  await ride(0.12, 'De zee om het eiland leggen…');
   const engine = new Engine(document.querySelector('canvas')!);
   // Het menu speelt zich af op het eiland zelf. `home` blijft dus staan; een race op een andere kaart krijgt een eigen wereld.
   const home = new World(DEFAULT_MAP); let world = home;
   engine.use(home.scene, home.sun);
   await ride(0.55, 'Slingers ophangen…');
-  await ride(0.66, 'Koffers op het perron zetten…');
+  await ride(0.66, 'Koffers op het strand zetten…');
   await characters;
   await ride(0.78, 'Iedereen even wakker maken…');
   const portraits = makePortraits(engine.renderer, engine.environment), icons = makeGoodsIcons(engine.renderer);
-  await ride(0.9, 'Kaartjes drukken…');
+  await ride(0.9, 'Het pad uitzetten…');
   const menu = new MenuScene(engine, home);
   let match: MatchScene | null = null, screen: Screen | 'race' = 'title', leaving = false;
 
@@ -107,8 +107,8 @@ async function boot() {
     try { act(); } catch (e) { console.error(e); leaveMatch(); go('menu'); }
     leaving = false; await open();
   });
-  /** Kaartjes knippen, fluiten, en in een wolk stoom de race in. Tijdens een race begint de volgende meteen. */
-  const depart = (race: () => void) => behind('stoom', race, async () => {
+  /** Klaarzetten, en in een golf de race in. Tijdens een race begint de volgende meteen. */
+  const depart = (race: () => void) => behind('golf', race, async () => {
     const el = live();
     if (match || !el) return;
     el.classList.add('vertrekt'); await menu.depart((slot) => punch(el, slot));
@@ -117,7 +117,7 @@ async function boot() {
     const seats = settings.characters.map((character, i) => ({ character, name: characterById(character).name, human: settings.humans[i], local: settings.humans[i] }));
     start(new LocalLink({ seed: (Math.random() * 2 ** 31) | 0, map: settings.map, difficulty: settings.difficulty, tileEffects: settings.tileEffects, minigames: settings.minigames, seats }), (again) => {
       if (leaving) return;
-      if (again) void behind('stoom', startLocal); else void behind('golf', () => { leaveMatch(); go('menu'); });
+      if (again) void behind('golf', startLocal); else void behind('golf', () => { leaveMatch(); go('menu'); });
     });
   };
   /** Eén minigame los spelen, met dezelfde personages en spelers als in de race. `turn` telt hoe vaak je al opnieuw speelde: zo is steeds iemand anders de uitdager. */

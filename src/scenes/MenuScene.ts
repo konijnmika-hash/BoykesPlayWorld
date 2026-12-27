@@ -232,7 +232,7 @@ export class MenuScene implements Stage {
       const { engine } = this, { timeline: tl } = engine, still = reducedMotion();
       for (let i = 0; i < 4; i++) { const a = this.hero(this.order[i]); this.order_(a); a.halt(); a.position.y = DECK; punch(i); audio.play('punch', i); a.bump(5); a.mood = 'cheer'; await tl.wait(still ? 0.04 : 0.15); }
       await tl.wait(still ? 0 : 0.12);
-      void clock.strike(tl); audio.play('whistle');
+      void clock.strike(tl); audio.play('go');
       if (still) return;
       const { pos, look } = this.pose();
       void engine.path(1.1, { pos: [pos.clone().add(new Vector3(-0.4, 0.9, -1.2)), pos.clone().add(new Vector3(-2.4, 2.6, -5))], look: [look.clone().add(new Vector3(-1, 0.4, -3)), look.clone().add(new Vector3(-6, 0.6, -12))], easing: (t) => t * t });

@@ -3,7 +3,7 @@ import { merge, placed } from './geo';
 import { STAGE, type Kit } from './kit';
 import { buildStation, onDeck } from './station';
 
-/** Menudecor: het eilandje met station Boykes. Vanaf hier vertrekt de zeetrein; het voorplein blijft vrij voor de spelers. */
+/** Menudecor: het eilandje met station Boykes. Het voorplein blijft vrij voor de spelers. */
 export function buildStage(kit: Kit) {
   const { x, z } = STAGE, ground = (dx: number, dz: number): [number, number, number] => [dx, kit.terrain.height(x + dx, z + dz), dz];
   buildStation(kit);

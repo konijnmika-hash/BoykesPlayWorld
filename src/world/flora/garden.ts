@@ -37,7 +37,7 @@ const SOIL = { zee: [-1.1, 0.15], kust: [0.35, 1.3], zand: [0.6, 99], gras: [1.2
 
 const NIGHT: Family = [0x3b75a4, 0x4f9fe0, 0xb5dfee], DRY: Family = [0x486e49, 0x5c9e5b, 0xdac295], TEAL: Family = [0x255769, 0x397185, 0x9fd0a8], FOREST: Family = [0x1f5062, 0x4b8b56, 0x82c883];
 const petals = (deep: number, full: number, light: number): Family => [deep, full, light];
-const RED = petals(0xc14133, 0xe65545, 0xf3b0a6), WHITE = petals(0xedf2f6, 0xffffff, 0xffffff), ORANGE = petals(0xca4a3c, 0xe65545, 0xf7efe0), MAGENTA = petals(0xc3d3e0, 0xf6f9fb, 0xffffff), BLUE = petals(0x3d86c2, 0x75b5e9, 0xe0ecf7), GOLD = petals(0xf7efe0, 0xf7efe0, 0xf2eadb);
+const RED = petals(0xc14133, 0xe65545, 0xf3b0a6), WHITE = petals(0xf3e6d4, 0xfff6ea, 0xfffaf2), ORANGE = petals(0xd06a28, 0xf08a3a, 0xf6c48a), MAGENTA = petals(0xc45a6a, 0xe88890, 0xf6c8c4), BLUE = petals(0x3d86c2, 0x75b5e9, 0xe0ecf7), GOLD = petals(0xd4a03a, 0xf0c45a, 0xf6e0a0);
 
 /** Alle soorten van het land. Bomen krijgen een grove uitvoering voor op de kaart, laag spul valt daar weg. */
 function kinds() {
@@ -192,19 +192,8 @@ const WOODS: readonly Wood[] = [
   { at: [-32.2, -45.7], r: [0.8, 0.6], of: 'top', trees: [['blossomC', 1]], under: 0, floor: 1, size: 0.7 },
 ];
 
-/** Stuurpunten van de zeetrein: langs zijn spoor groeit niets in het water. */
-const TRACK = [
-  [-8, 57], [-24, 57], [-39.5, 57], [-46, 53.8], [-55, 51.6], [-66, 50.2], [-78, 45], [-83, 33], [-80.5, 20], [-70, 12.4], [-56, 12.2], [-40, 15.2], [-26, 17.6], [-13, 18.6], [-1, 17], [9, 13.4], [20, 11.2], [30, 9.8],
-  [36, 8.2], [43.3, 5.2], [49.8, 7], [55.8, 11], [63.5, 11.3], [72, 10.8], [80, 13], [86, 20.5], [87, 30], [84, 46], [74, 57.5], [60, 62], [45, 59], [33, 52.5], [20, 48.8], [7.4, 49], [-1.6, 54.6],
-] as const;
-/** Op het spoor, of zo dichtbij dat een wagon het raakt. */
-const rail = (x: number, z: number) => TRACK.some(([ax, az], i) => {
-  const [bx, bz] = TRACK[(i + 1) % TRACK.length], dx = bx - ax, dz = bz - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
-  return Math.hypot(ax + dx * t - x, az + dz * t - z) < 4.5;
-});
-
 /** Tint per streek voor soorten die overal groeien: stenen nemen de kleur van de rots aan, gras die van de grond. */
-const GRASS: Record<Region, number> = { strand: 0xffffff, jungle: 0xb0ceb4, kloof: 0xecd8b3, grot: 0xa6d1e1, eilanden: 0xe0efe3, top: 0xffffff };
+const GRASS: Record<Region, number> = { strand: 0x8fbf72, jungle: 0x6a9a62, kloof: 0x8aaa62, grot: 0x6a9aaa, eilanden: 0x7fb878, top: 0x86b56e };
 const STONY = new Set<Name>(['rocks', 'rocksLow', 'layered', 'cairn']);
 
 /** Beplant het land. Alles is vast uitgezet: iedere speler ziet hetzelfde bos. */
@@ -276,7 +265,7 @@ export function plantGarden(terrain: Terrain, keep: readonly (readonly [number, 
   const coves: { x: number; z: number }[] = [];
   for (let i = 0; i < 2600; i++) {
     const x = BOUNDS.minX + r() * (BOUNDS.maxX - BOUNDS.minX), z = BOUNDS.minZ + r() * (BOUNDS.maxZ - BOUNDS.minZ);
-    if (coves.some((c) => Math.hypot(c.x - x, c.z - z) < 7.5) || rail(x, z)) continue;
+    if (coves.some((c) => Math.hypot(c.x - x, c.z - z) < 7.5)) continue;
     const y = terrain.height(x, z), of = region(x, z), wet = y < 0.1;
     if (y < -0.85 || y > 1.15 || (y > -0.1 && y < 0.5)) continue;
     const set: readonly Name[] = wet ? (of === 'eilanden' && r() > 0.4 ? ['mangrove', 'seagrass', 'seagrass'] : r() > 0.5 ? ['coralRed', 'coralGold', 'seagrass'] : ['seagrass', 'seagrass', 'coralRed']) : r() > 0.5 ? ['rocksLow', 'shell', 'star'] : ['shell', 'star', 'shell'];

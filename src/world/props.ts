@@ -10,7 +10,7 @@ import { disc, rounded, type Fit, type Joiner } from './stationKit';
 export const RED = 0xe65545, WHITE = 0xfffaf0, YELLOW = 0xf7efe0, BLUE = 0x2a87d3, GREEN = 0x4e9b5b, TEAL = 0x276ea8, ORANGE = 0xe15647, VIOLET = 0x7fb6e4, CREAM = 0xfcf9f5;
 export const WOOD = 0xd3af82, PLANK = 0xebd3b5, BEAM = 0xc7a47b, PILE = 0x9a7d5a, DARK = 0x836642, ROPE = 0xf2ece1, IRON = 0x3e6c91, STONE = 0xb7c6d3;
 /** Feestkleuren op volgorde, voor vlaggetjes en lampionnen. */
-export const PARTY: readonly number[] = [RED, WHITE, BLUE, WHITE, 0x73b3e8];
+export const PARTY: readonly number[] = [RED, 0xe8b84a, GREEN, 0xe08a45, BLUE];
 
 const flat = (hex: number) => { const c = new Color(hex); return () => c; };
 /** Tint lichter (> 1) of donkerder (< 1), met behoud van de kleur zelf. */
