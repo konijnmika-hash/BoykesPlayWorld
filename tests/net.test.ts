@@ -29,7 +29,7 @@ async function room(guests: number) {
 const msg = (player: number, data: unknown, key = 'mini-1'): SyncMessage => ({ key, player, data });
 
 beforeEach(() => { lines.made.length = 0; vi.useFakeTimers(); });
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe('kamer', () => {
   it('speelt op elk apparaat dezelfde race, met de commando\'s in dezelfde volgorde', async () => {
@@ -109,6 +109,8 @@ describe('komen en gaan', () => {
     await Room.join('ABCD'); await expect(Room.join('ABCD')).rejects.toBe('vol');
   });
   it('speelt met een bot verder als iemand tijdens een minigame wegvalt, en overal in dezelfde stand', async () => {
+    // Vaste seed: bij een willekeurige race landt soms niemand op een minigamevakje, en dan valt er niemand weg tijdens een minigame.
+    vi.spyOn(crypto, 'getRandomValues').mockImplementation((values) => { (values as Int32Array)[0] = 5; return values; });
     const { rooms, links, raw } = await room(2); rooms[0].start();
     // Gast 1 is weg voordat het beeld van gast 2 klaar is: wie er begint mag daardoor niet veranderen.
     const games = links.map(matchOf), all = [0, 2], first = games[0].state.current;
